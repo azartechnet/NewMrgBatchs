@@ -31,7 +31,7 @@ r1.render(<Sample/>);*/
 
 //list Rendering
 
-const Sample=()=>{
+/*const Sample=()=>{
   return(
     <>
         <ul>
@@ -50,4 +50,76 @@ const Sample=()=>{
   )
 }
 const r1=ReactDOM.createRoot(document.getElementById('root'));
+r1.render(<Sample/>);*/
+
+//Conditional Rendering
+
+/*const x=parseInt(prompt("Enter the value of X:"));
+let text="";
+if(x>50){
+  text="X is greater than 50"
+}
+else{
+  text="X is less than 50"
+}
+const Sample=()=>{
+  return(
+    <>
+        <h1>{text}</h1>
+    </>
+  )
+}
+const r1=ReactDOM.createRoot(document.getElementById('root'));
+r1.render(<Sample/>);*/
+
+//Conditional Rendering using Ternary Operator
+
+/*const x=parseInt(prompt("Enter the value of X:"));
+const Sample=()=>{
+  return(
+    <>
+
+        <h1>{x>50?"X is greater than 50":"X is less than 50"}</h1>
+    </>
+  )
+}
+const r1=ReactDOM.createRoot(document.getElementById('root'));
+r1.render(<Sample/>);*/
+
+//Conditional Rendering using Logical Operator
+
+/*const x=parseInt(prompt("Enter the value of X:"));
+const Sample=()=>{
+  return(
+    <>
+        <h1>{x>50 && "X is greater than 50"}</h1>
+        <h1>{x<50 && "X is less than 50"}</h1>
+    </>
+  )
+}
+const r1=ReactDOM.createRoot(document.getElementById('root'));
+r1.render(<Sample/>);*/
+
+//Conditional Rendering using Else if ladder
+
+const x=parseInt(prompt("Enter the value of X:"));
+if(x>50){
+  text="X is greater than 50"
+}
+else if(x<50){
+  text="X is less than 50"
+}
+else{
+  text="X is equal to 50"
+}
+const Sample=()=>{
+  return(
+    <>
+        <h1>{text}</h1>
+    </>
+  )
+}
+const r1=ReactDOM.createRoot(document.getElementById('root'));
 r1.render(<Sample/>);
+
+//switch case
