@@ -197,7 +197,7 @@ r1.render(<Greeting name="John" age={30}/>);*/
 
 //Component in Component
 
-function Greeting(props){
+/*function Greeting(props){
   return(
     <>
         <h1>Hello {props.name}, Your age is {props.age}</h1>
@@ -214,6 +214,71 @@ function App(){
   )
 }
 const r1=ReactDOM.createRoot(document.getElementById('root'));
-r1.render(<App/>);
+r1.render(<App/>);*/
+
+//class component
+
+/*class Sample extends React.Component{
+  render(){
+    return(
+      <>
+          <h1>This is Heading-1</h1>
+          <p>This is paragraph</p>
+      </>
+    )
+  }
+}
+const r1=ReactDOM.createRoot(document.getElementById('root'));
+r1.render(<Sample/>);*/
+
+//constructor in class component
+//The constructor() is a special lifecycle method 
+//that runs automatically when a component instance is created
+/*class Sample extends React.Component{
+  constructor(props){
+    super(props);
+    this.state={
+      name:"John",
+      age:30
+    }
+  }
+  render(){
+    return(
+      <>
+          <h1>Hello {this.state.name}, Your age is {this.state.age}</h1>
+      </>
+    )
+  }
+}
+const r1=ReactDOM.createRoot(document.getElementById('root'));
+r1.render(<Sample/>);*/
+
+
+//Counter App using class component
+class Counter extends React.Component{
+  constructor(props){
+    super(props);
+    this.state={
+      count:0
+    }
+  }
+  increment=()=>{
+    this.setState({count:this.state.count+1});
+  }
+  decrement=()=>{
+    this.setState({count:this.state.count-1});
+  }
+  render(){
+    return(
+      <>
+          <h1>Count: {this.state.count}</h1>
+          <button onClick={this.increment}>Increment</button>
+          <button onClick={this.decrement}>Decrement</button>
+      </>
+    )
+  }
+}
+const r1=ReactDOM.createRoot(document.getElementById('root'));
+r1.render(<Counter/>);
 
 
