@@ -255,7 +255,7 @@ r1.render(<Sample/>);*/
 
 
 //Counter App using class component
-class Counter extends React.Component{
+/*class Counter extends React.Component{
   constructor(props){
     super(props);
     this.state={
@@ -279,6 +279,86 @@ class Counter extends React.Component{
   }
 }
 const r1=ReactDOM.createRoot(document.getElementById('root'));
-r1.render(<Counter/>);
+r1.render(<Counter/>);*/
 
+//changing the state object
+
+/*class Counter extends React.Component
+{
+  constructor(props)
+  {
+    super(props);
+    this.state={name:"azar",age:39};
+    this.handleChange=this.handleChange.bind(this);
+  }
+  handleChange()
+  {
+    this.setState({name:"mohamed",age:30})
+  }
+  render()
+  {
+    return(
+      <div>
+        <h1>Name:{this.state.name}</h1>
+        <p>Age:{this.state.age}</p>
+        <button onClick={this.handleChange}>Change</button>
+      </div>
+    )
+  }
+}
+const r1=ReactDOM.createRoot(document.getElementById('root'))
+r1.render(<Counter/>)*/
+
+//React Event
+
+/*function Football()
+{
+  const shoot=()=>{
+    alert("Great Shoot!!!")
+  }
+  return(
+    <div>
+      <button onClick={shoot}>Take the Shoot</button>
+    </div>
+  )
+}
+
+const r1=ReactDOM.createRoot(document.getElementById('root'))
+r1.render(<Football/>)*/
+
+//Event with arguments
+
+/*function Football()
+{
+  const shoot=(e)=>{
+    alert("Great shot!!!"+e)
+  }
+  return(
+    <div>
+        <button onClick={()=>shoot("welcome")}>Take the shoot</button>
+    </div>
+  )
+}
+const r1=ReactDOM.createRoot(document.getElementById('root'))
+r1.render(<Football/>)*/
+
+function MissedGoal()
+{
+  return<h1>MissedGoal</h1>
+}
+function MadeGoal()
+{
+  return<h1>MadeGoal</h1>
+}
+function Football(props)
+{
+  const isGoal=props.isGoal;
+  return(
+    <div>
+      {isGoal?<MadeGoal/>:<MissedGoal/>}
+    </div>
+  )
+}
+const r1=ReactDOM.createRoot(document.getElementById('root'))
+r1.render(<Football isGoal={true}/>)
 
