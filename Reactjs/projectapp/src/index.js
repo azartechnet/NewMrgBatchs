@@ -342,7 +342,7 @@ r1.render(<Football/>)*/
 const r1=ReactDOM.createRoot(document.getElementById('root'))
 r1.render(<Football/>)*/
 
-function MissedGoal()
+/*function MissedGoal()
 {
   return<h1>MissedGoal</h1>
 }
@@ -360,5 +360,101 @@ function Football(props)
   )
 }
 const r1=ReactDOM.createRoot(document.getElementById('root'))
-r1.render(<Football isGoal={true}/>)
+r1.render(<Football isGoal={true}/>)*/
 
+//Using class for list and map
+
+/*class MyList extends React.Component
+{
+  render()
+  {
+    const items=["item1","item2","item3"]
+    return(
+      <div>
+        <h1>MyList</h1>
+        <ul>
+          {items.map((item,index)=>(
+            <li>{item}{index}</li>
+          ))}
+        </ul>
+      </div>
+    )
+  }
+}
+const r1=ReactDOM.createRoot(document.getElementById('root'))
+r1.render(<MyList/>)*/
+
+//React List using Map with props
+
+/*function MyList(props)
+{
+  const item=props.items;
+  return(
+      <div>
+        <h1>MyList</h1>
+        <ul>
+          {items.map((item,index)=>(
+            <li>{item}<br/>{index}</li>
+          ))}
+        </ul>
+      </div>
+  )
+}
+const r1=ReactDOM.createRoot(document.getElementById('root'))
+r1.render(<MyList/>)*/
+
+//Destructuring
+
+/*function Welcome({name,age})
+{
+  return(
+    <div>
+      <h1>Hello,{name}</h1>
+      <p>Your age is::{age}</p>
+    </div>
+  )
+}
+const r1=ReactDOM.createRoot(document.getElementById('root'))
+r1.render(<Welcome name="azar" age={20}/>)*/
+
+//Destructuring using class
+
+/*class Sample extends React.Component
+{
+  constructor()
+  {
+     super();
+     this.state={name:"azar",age:28}
+  }
+  render()
+  {
+    const {name,age}=this.state;
+    return(
+      <div>
+        <h1>Hello,{name}</h1>
+        <p>Your age is::{age}</p>
+      </div>
+    )
+  }
+}
+
+const r1=ReactDOM.createRoot(document.getElementById('root'))
+r1.render(<Sample/>)*/
+
+//Destructuring in Array
+
+function Skills()
+{
+  const skills=["html","css","js","react"]
+  const [f1,f2,...f3]=skills;
+  return(
+    <div>
+      <h1>MySkills</h1>
+      <p>FirstSkills{f1}</p>
+      <p>{f2}</p>
+      <p>{f3}</p>
+    </div>
+  )
+}
+const r1=ReactDOM.createRoot(document.getElementById('root'))
+r1.render(<Skills/>)
