@@ -443,7 +443,7 @@ r1.render(<Sample/>)*/
 
 //Destructuring in Array
 
-function Skills()
+/*function Skills()
 {
   const skills=["html","css","js","react"]
   const [f1,f2,...f3]=skills;
@@ -457,4 +457,68 @@ function Skills()
   )
 }
 const r1=ReactDOM.createRoot(document.getElementById('root'))
-r1.render(<Skills/>)
+r1.render(<Skills/>)*/
+
+//class component mounting phase
+
+/*class Sample extends React.Component
+{
+  constructor()
+  {
+    super();
+    this.state={name:"azar",age:20}
+    console.log("Constructor Called")
+  }
+  componentDidMount()
+  {
+    console.log("ComponentDidMount called")
+  }
+  render()
+  {
+    console.log("Render Called")
+    return(
+      <div>
+        <h1>Hello{this.state.name}</h1>
+        <p>Your age is{this.state.age}</p>
+      </div>
+    )
+  }
+}
+const r1=ReactDOM.createRoot(document.getElementById('root'))
+r1.render(<Sample/>)*/
+
+//class Component updated
+
+class Sample extends React.Component
+{
+  constructor()
+  {
+    super()
+    this.state={count:0}
+    console.log("Constructor Called")
+  }
+  componentDidMount()
+  {
+    console.log("ComponentDidMount Called")
+  }
+  componentDidUpdate()
+  {
+    console.log("ComponentDidUpdated called")
+  }
+  increment=()=>{
+    this.setState({count:this.state.count+1})
+  }
+  render()
+  {
+    console.log("Render called")
+    return(
+      <div>
+            <h1>Counter:{this.state.count}</h1>
+      <button onClick={this.increment}>Increment</button>
+      </div>
+      
+    )
+  }
+}
+const r1=ReactDOM.createRoot(document.getElementById('root'))
+r1.render(<Sample/>)
