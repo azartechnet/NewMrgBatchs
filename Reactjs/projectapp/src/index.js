@@ -489,7 +489,7 @@ r1.render(<Sample/>)*/
 
 //class Component updated
 
-class Sample extends React.Component
+/*class Sample extends React.Component
 {
   constructor()
   {
@@ -517,6 +517,44 @@ class Sample extends React.Component
       <button onClick={this.increment}>Increment</button>
       </div>
       
+    )
+  }
+}
+const r1=ReactDOM.createRoot(document.getElementById('root'))
+r1.render(<Sample/>)*/
+
+//class Component UnMounting
+
+class Sample extends React.Component
+{
+  constructor()
+  {
+    super()
+    this.state={show:true}
+  }
+  toggle=()=>{
+    this.setState({show:!this.state.show})
+  }
+  render()
+  {
+    return(
+      <div>
+        <button onClick={this.toggle}>Toggle</button>
+        {this.state.show&&<Child/>}
+      </div>
+    )
+  }
+}
+class Child extends React.Component
+{
+  componentWillUnmount()
+  {
+    alert("Component is Unmouting")
+  }
+  render()
+  {
+    return(
+      <h1>Hello I am Child Component</h1>
     )
   }
 }
