@@ -525,7 +525,7 @@ r1.render(<Sample/>)*/
 
 //class Component UnMounting
 
-class Sample extends React.Component
+/*class Sample extends React.Component
 {
   constructor()
   {
@@ -559,4 +559,75 @@ class Child extends React.Component
   }
 }
 const r1=ReactDOM.createRoot(document.getElementById('root'))
-r1.render(<Sample/>)
+r1.render(<Sample/>)*/
+
+//useState counterApplication
+import { useState } from 'react';
+/*const App=()=>{
+  const [count,setCount]=useState(0);
+  return(
+    <div>
+      <h1>Couter:{count}</h1>
+      <button onClick={()=>setCount(count+1)}>Increment</button>
+      <button onClick={()=>setCount(count-1)}>Decrement</button>
+    </div>
+  )
+}
+const r1=ReactDOM.createRoot(document.getElementById('root'))
+r1.render(<App/>)*/
+
+/*function App()
+{
+  const [showPassword,setShowPassword]=useState();
+  return(
+    <div>
+      <h2>Password Visibility</h2>
+      <input type={showPassword?"text":"password"}/>
+      <button onClick={()=>setShowPassword(!showPassword)}>{showPassword?"Hide":"show"}</button>
+    </div>
+  )
+}
+const r1=ReactDOM.createRoot(document.getElementById('root'))
+r1.render(<App/>)*/
+
+//useState example like and dislike button
+
+/*const App=()=>{
+  const [likes,setLikes]=useState(0);
+  const [dislikes,setDislikes]=useState(0);
+  return(
+    <div>
+      <h1>Likes:{likes}</h1>
+      <h1>Dislikes:{dislikes}</h1>
+      <button onClick={()=>setLikes(likes+1)}>Like</button>
+      <button onClick={()=>setDislikes(dislikes+1)}>Dislike</button>
+    </div>
+  )
+}
+const r1=ReactDOM.createRoot(document.getElementById('root'))
+r1.render(<App/>)*/
+
+//Shopping cart example using useState
+
+const App=()=>{
+  const [cartItems,setCartItems]=useState([]);
+  const addToCart=(t1)=>{
+    setCartItems([...cartItems,t1])
+  }
+  return(
+    <div>
+      <h1>Shopping Cart</h1>
+      <button onClick={()=>addToCart("Item1")}>Add Item1</button>
+      <button onClick={()=>addToCart("Item2")}>Add Item2</button>
+      <button onClick={()=>setCartItems([])}>Reset</button>
+      <h2>Cart Items:</h2>
+      <ul>
+        {cartItems.map((t1,index)=>(
+          <li key={index}>{t1}</li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+const r1=ReactDOM.createRoot(document.getElementById('root'))
+r1.render(<App/>)
