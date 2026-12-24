@@ -609,7 +609,7 @@ r1.render(<App/>)*/
 
 //Shopping cart example using useState
 
-const App=()=>{
+/*const App=()=>{
   const [cartItems,setCartItems]=useState([]);
   const addToCart=(t1)=>{
     setCartItems([...cartItems,t1])
@@ -630,4 +630,61 @@ const App=()=>{
   )
 }
 const r1=ReactDOM.createRoot(document.getElementById('root'))
+r1.render(<App/>)*/
+
+//useEffect example
+
+import { useEffect } from 'react';
+
+/*const App=()=>{
+  const [count,setCount]=useState(0);
+  useEffect(()=>{
+    document.title=`Count:${count}`
+  },[count])
+  return(
+    <div>
+      <h1>Count:{count}</h1>
+      <button onClick={()=>setCount(count+1)}>Increment</button>
+    </div>
+  )
+}
+const r1=ReactDOM.createRoot(document.getElementById('root'))
+r1.render(<App/>)*/
+
+//Display Message when the component is mounted using useEffect
+/*function App()
+{
+  useEffect(()=>{
+    alert("Welcome to Student Portal")
+  },[])
+  return(
+    <div>
+      <h1>Student Portal</h1>
+    </div>
+  )
+}
+const r1=ReactDOM.createRoot(document.getElementById('root'))
+r1.render(<App/>)*/
+
+//studentname display using useEffect
+
+function App()
+{
+  const [name,setName]=useState("");
+  useEffect(()=>{
+    if(name)
+    {
+      alert(`Welcome ${name}`)
+    }
+  })
+  return(
+    <div>
+      <h1>Student Name</h1>
+      <input type="text"  onChange={(e)=>setName(e.target.value)}/>
+    </div>
+  )
+}
+const r1=ReactDOM.createRoot(document.getElementById('root'))
 r1.render(<App/>)
+
+
